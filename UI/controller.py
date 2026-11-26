@@ -16,4 +16,19 @@ class Controller:
         * Numero di Collegamenti
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
-        # TODO
+        threshold = int(self._view.importo_medio_minimo.value)
+        if threshold is not None or isinstance(threshold,str):
+            self._model.costruisci_grafo(threshold)
+            n_filiali = self._model.get_num_nodes()
+            collegamenti = self._model.get_all_edges()
+            n_collegamenti_fuori_range = self._model.get_num_edges()
+            stringa_1= f"Numero di filiali: {n_filiali}"
+            stringa_2 = f"Numero di Collegamenti: {n_collegamenti_fuori_range}"
+            self._view.lista_visualizzazione.controls.append(ft.Text(stringa_1))
+            self._view.lista_visualizzazione.controls.append(ft.Text(stringa_2))
+            count = 1
+            for c in collegamenti:
+                stringa = f"{count}" + "}" + f"{c[0]} --> {c[1]} -- Importo totale: {float(c[2]):.2f} euro"
+                self._view.lista_visualizzazione.controls.append(ft.Text(stringa))
+                count += 1
+            self._view.update()
