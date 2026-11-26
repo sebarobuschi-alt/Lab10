@@ -28,7 +28,10 @@ class Controller:
             self._view.lista_visualizzazione.controls.append(ft.Text(stringa_2))
             count = 1
             for c in collegamenti:
-                stringa = f"{count}" + "}" + f"{c[0]} --> {c[1]} -- Importo totale: {float(c[2]):.2f} euro"
+                n_1 = c[0]
+                n_2 = c[1]
+                importo_medio = c[2]
+                stringa = f"{count}" + "} " + f"[{n_1[0]}({n_1[1]}) -> {n_2[0]}({n_2[1]})] -- Importo totale: €{float(importo_medio):.2f} "
                 self._view.lista_visualizzazione.controls.append(ft.Text(stringa))
                 count += 1
             self._view.update()

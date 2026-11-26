@@ -30,10 +30,10 @@ class DAO:
             cursor = conn.cursor(dictionary=True)
             try:
                 query ="""
-                SELECT  LEAST(b.id_filiale_origine, b.id_filiale_destinazione) AS id_o, GREATEST(b.id_filiale_origine, b.id_filiale_destinazione) AS id_a, f1.nome AS nome_o, f2.nome AS nome_a, AVG(importo) AS importo_medio
+                SELECT  LEAST(b.id_filiale_origine, b.id_filiale_destinazione) AS id_o, GREATEST(b.id_filiale_origine, b.id_filiale_destinazione) AS id_a, f1.nome AS nome_o, f1.provincia AS pro_o, f2.nome AS nome_a, f2.provincia AS pro_a, AVG(importo) AS importo_medio
                 FROM bonifico as b, filiale as f1, filiale as f2
                 WHERE  LEAST(b.id_filiale_origine, b.id_filiale_destinazione) = f1.id AND GREATEST(b.id_filiale_origine, b.id_filiale_destinazione) = f2.id AND id_filiale_origine <> id_filiale_destinazione
-                GROUP BY LEAST(b.id_filiale_origine, b.id_filiale_destinazione),GREATEST(b.id_filiale_origine, b.id_filiale_destinazione), f1.nome, f2.nome
+                GROUP BY LEAST(b.id_filiale_origine, b.id_filiale_destinazione),GREATEST(b.id_filiale_origine, b.id_filiale_destinazione), f1.nome, f2.nome, f1.provincia, f2.provincia
                 HAVING importo_medio >= %s
                         """
 

@@ -15,10 +15,10 @@ class Model:
         self.G.clear()
         for f in DAO.read_all_filiali():
             self._filiali.append(f)
-            self.G.add_node((f.id,f.nome))
+            self.G.add_node((f.id,f.nome,f.provincia))
         for b in DAO.get_collegamenti(threshold):
-            u = (b["id_o"], b["nome_o"])
-            v = (b["id_a"], b["nome_a"])
+            u = (b["id_o"], b["nome_o"], b["pro_o"])
+            v = (b["id_a"], b["nome_a"], b["pro_a"])
             self.G.add_edge(u, v,weight=b["importo_medio"])
         return self.G
 
@@ -49,5 +49,5 @@ class Model:
         """
         tuple_edges = []
         for u, v, data in self.G.edges(data=True):
-            tuple_edges.append((u[1],v[1] , data.get("weight", None)))
+            tuple_edges.append(((u[1],u[2]), (v[1],v[2]), data.get("weight", None)))
         return tuple_edges
